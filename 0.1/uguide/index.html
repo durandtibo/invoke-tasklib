@@ -1902,7 +1902,7 @@
 one page in this guide.</p>
 <h2 id="all-tasks-at-a-glance">All Tasks at a Glance<a class="headerlink" href="#all-tasks-at-a-glance" title="Permanent link">&para;</a></h2>
 <p>Each task either <strong>checks/reports</strong> (read-only, exits non-zero on violations) or <strong>mutates</strong>
-(formats, builds, publishes) — the <code>Mutates?</code> column below flags which.</p>
+(formats, builds, publishes); the <code>Mutates?</code> column below flags which.</p>
 <table>
 <thead>
 <tr>
@@ -1995,6 +1995,12 @@ one page in this guide.</p>
 <td><a href="types/">Types</a></td>
 <td><code>types.check</code></td>
 <td>Check type hints with ty (<code>--complete</code>: + pyright)</td>
+<td style="text-align: center;">❌</td>
+</tr>
+<tr>
+<td><a href="types/">Types</a></td>
+<td><code>types.check-public-api</code></td>
+<td>Check that the public API is fully typed (pyright)</td>
 <td style="text-align: center;">❌</td>
 </tr>
 <tr>
@@ -2161,9 +2167,9 @@ one page in this guide.</p>
 </tr>
 <tr>
 <td><a href="config/">Config</a></td>
-<td><em>(none — shared config)</em></td>
+<td><em>(none, shared config)</em></td>
 <td>Config resolution used by all tasks above</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">-</td>
 </tr>
 </tbody>
 </table>
@@ -2252,6 +2258,11 @@ invoke<span class="w"> </span>test.all<span class="w"> </span>--cov
 <td><code>types.check</code></td>
 <td><code>ty</code> (only)</td>
 <td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td><code>types.check-public-api</code></td>
+<td><code>pyright</code></td>
+<td style="text-align: center;">❌</td>
 </tr>
 <tr>
 <td><code>security.audit</code></td>
@@ -2351,7 +2362,7 @@ skipped directory is a skipped step, not a failure.</p>
 </tr>
 <tr>
 <td><a href="https://microsoft.github.io/pyright/"><code>pyright</code></a></td>
-<td><code>types.check --complete</code></td>
+<td><code>types.check --complete</code>, <code>types.check-public-api</code></td>
 </tr>
 <tr>
 <td><a href="https://docs.pytest.org/"><code>pytest</code></a></td>
